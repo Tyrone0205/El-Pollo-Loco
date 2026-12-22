@@ -1,10 +1,4 @@
 let canvas;
-let character = new MoveableObject();
-let enemies = [
-    new Chicken(),
-    new Chicken(),
-    new Chicken()
-];
 let word = new World();
 let ctx;
 
