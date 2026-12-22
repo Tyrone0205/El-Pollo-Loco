@@ -10,7 +10,7 @@ class World {
         new Cloud(),
     ]
     backgroundObjects = [
-        new BackgroundObject("img/5_background/layers/3_third_layer/1.png"),
+        new BackgroundObject("img/5_background/layers/3_third_layer/1.png", 0, 100),
     ];
     canvas;
     ctx;
@@ -29,7 +29,7 @@ class World {
         this.addObjectsToMap(this.enemies);
 
         this.addObjectsToMap(this.clouds);
-        
+
         this.addObjectsToMap(this.backgroundObjects);
 
         // Draw() wird immer wieder aufgerufen
