@@ -12,7 +12,7 @@ class MoveableObject {
     }
 
     loadImages(arr) {
-        arr.array.forEach((path) => {
+        arr.forEach((path) => {
             let img = new Image();
             img.src = path;
             this.imageCache[path] = path;
