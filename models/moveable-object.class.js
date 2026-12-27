@@ -4,7 +4,7 @@ class MoveableObject {
     img;
     height = 150;
     width = 100;
-    ImageCache = [];
+    imageCache = {};
 
     loadImage(path) {
         this.img = new Image(); //this.image = document.getElementById('image'); <img id="image" statt es im html anzulegen haben wir es mit new Image mithilfe von js gemacht>
@@ -15,7 +15,7 @@ class MoveableObject {
         arr.array.forEach((path) => {
             let img = new Image();
             img.src = path;
-            ImageCache[path] = path;
+            this.imageCache[path] = path;
         });
     }
 
