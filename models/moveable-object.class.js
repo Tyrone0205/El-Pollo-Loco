@@ -8,6 +8,15 @@ class MoveableObject {
     speed = 0.15;
     otherDirection = false;
     currentImage = 0;
+    speedY = 0;
+    acceleration = 1;
+
+    applyGravity() {
+        setInterval(() => {
+            this.y -= this.speedY;
+            this.speedY -= this.acceleration;
+        }, 1000 / 25)
+    }
 
     loadImage(path) {
         this.img = new Image(); //this.image = document.getElementById('image'); <img id="image" statt es im html anzulegen haben wir es mit new Image mithilfe von js gemacht>
