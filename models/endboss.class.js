@@ -1,4 +1,6 @@
 class Endboss extends MoveableObject {
+    y = 300;
+
     IMAGES_WALKING = [
         'img/4_enemie_boss_chicken/2_alert/G5.png',
         'img/4_enemie_boss_chicken/2_alert/G6.png',
@@ -9,10 +11,20 @@ class Endboss extends MoveableObject {
         'img/4_enemie_boss_chicken/2_alert/G11.png',
         'img/4_enemie_boss_chicken/2_alert/G12.png',
     ];
-    
-    constructor () {
+
+    constructor() {
         super().loadImage(this.IMAGES_WALKING[0])
         this.loadImages(this.IMAGES_WALKING);
         this.x = 700;
+        this.animate();
+    }
+
+    animate() {
+        this.moveLeft();
+
+        setInterval(() => {
+            // Walking-Animation
+            this.playAnimation(this.IMAGES_WALKING);
+        }, 200);
     }
 }
