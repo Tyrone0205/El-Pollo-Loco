@@ -1,4 +1,4 @@
-class KeyBoad {
+class KeyBoard {
     LEFT;
     RIGHT;
     UP;
