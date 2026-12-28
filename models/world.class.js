@@ -33,8 +33,8 @@ class World {
     }
 
     draw() {
-        this.ctx.clearRect(0,0, this.canvas.width, this.canvas.height)
-        
+        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height)
+
         this.addObjectsToMap(this.backgroundObjects);
 
         this.addToMap(this.character);
@@ -46,7 +46,7 @@ class World {
 
         // Draw() wird immer wieder aufgerufen
         let self = this;
-        requestAnimationFrame(function() {
+        requestAnimationFrame(function () {
             self.draw();
         })
     }
@@ -57,15 +57,25 @@ class World {
         })
     }
     addToMap(mo) {
-        if(mo.otherDirection) {
-            this.ctx.save();
-            this.ctx.translate(mo.img.width, 0);
-            this.ctx.scale(-1, 1);
+        if (mo.otherDirection) {
+            this.flipImage(mo);
         }
 
         this.ctx.drawImage(mo.img, mo.x, mo.y, mo.width, mo.height)
-        if(mo.otherDirection) {
-            this.ctx.restore();
+        if (mo.otherDirection) {
+            this.flipImageBack(mo);
         }
+    }
+
+    flipImage(mo) {
+        this.ctx.save();
+        this.ctx.translate(mo.width, 0); /*Wir fangen nun auch rechts an zu zeichnen*/
+        this.ctx.scale(-1, 1);
+        mo.x = mo.x * - 1; /* X-Koordinate fängt nun von rechts an */
+    }
+
+    flipImageBack(mo) {
+        mo.x = mo.x * - 1; /* X-Koordinate fängt nun von rechts an */
+        this.ctx.restore();
     }
 }

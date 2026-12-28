@@ -28,7 +28,7 @@ class Character extends MoveableObject {
 
             if (this.world.keyboard.RIGHT) {
                 this.x += this.speed;
-                false;
+                this.otherDirection = false;
             }
 
             if (this.world.keyboard.LEFT) {
