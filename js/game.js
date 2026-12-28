@@ -9,3 +9,7 @@ function init() {
     console.log("My Character is", world);
 
 }
+
+window.addEventListener("keypress", (e) => {
+    console.log(e);   
+});
