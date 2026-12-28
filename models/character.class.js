@@ -26,7 +26,7 @@ class Character extends MoveableObject {
 
         setInterval(() => {
 
-            if (this.world.keyboard.RIGHT) {
+            if (this.world.keyboard.RIGHT  && this.x < this.world.level.level_end_x) {
                 this.x += this.speed;
                 this.otherDirection = false;
             }
@@ -36,7 +36,7 @@ class Character extends MoveableObject {
                 this.otherDirection = true;
             }
 
-            this.world.camera_x = - this.x + 100;
+            this.world.camera_x = - this.x + 100; /* To move the camera at the start to a little bit to left (100) */
 
         }, 1000 / 60)
 
