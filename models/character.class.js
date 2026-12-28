@@ -49,7 +49,7 @@ class Character extends MoveableObject {
                 // this.walking_sound.play();
             }
 
-            if(this.world.keyboard.UP && !this.isAboveGround()) {
+            if(this.world.keyboard.SPACE && !this.isAboveGround()) {
                 this.jump();
             }
 
