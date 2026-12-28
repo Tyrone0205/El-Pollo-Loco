@@ -7,6 +7,7 @@ class MoveableObject {
     imageCache = {};
     speed = 0.15;
     otherDirection = false;
+    currentImage = 0;
 
     loadImage(path) {
         this.img = new Image(); //this.image = document.getElementById('image'); <img id="image" statt es im html anzulegen haben wir es mit new Image mithilfe von js gemacht>
@@ -19,6 +20,15 @@ class MoveableObject {
             img.src = path;
             this.imageCache[path] = img;
         });
+    }
+
+    playAnimation(images) {
+        // Walk-Animation
+        let i = this.currentImage % images.length; // let i = = 7 % 6, => 1, Rest 1
+        // i = 0, 1, 2, 3, 4, 5, 6, 0
+        let path = images[i];
+        this.img = this.imageCache[path];
+        this.currentImage++;
     }
 
     moveRight() {
