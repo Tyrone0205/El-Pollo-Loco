@@ -6,6 +6,7 @@ class MoveableObject {
     width = 100;
     imageCache = {};
     speed = 0.15;
+    otherDirection = false;
 
     loadImage(path) {
         this.img = new Image(); //this.image = document.getElementById('image'); <img id="image" statt es im html anzulegen haben wir es mit new Image mithilfe von js gemacht>
