@@ -49,6 +49,10 @@ class Character extends MoveableObject {
                 this.otherDirection = true;
             }
 
+            if(this.world.keyboard.UP) {
+                this.speedY = 20;
+            }
+
             this.world.camera_x = - this.x + 100; /* To move the camera at the start to a little bit to left (100) */
 
         }, 1000 / 60)
