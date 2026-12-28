@@ -19,6 +19,7 @@ class World {
     canvas;
     ctx;
     keyboard;
+    camera_x = 0;
 
     constructor(canvas, keyboard) {
         this.ctx = canvas.getContext('2d');
@@ -35,6 +36,8 @@ class World {
     draw() {
         this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height)
 
+        this.ctx.translate(this.camera_x, 0); /* Der Context verschiebt sich hierdurch nach links */
+
         this.addObjectsToMap(this.backgroundObjects);
 
         this.addToMap(this.character);
@@ -43,6 +46,7 @@ class World {
 
         this.addObjectsToMap(this.clouds);
 
+        this.ctx.translate(-this.camera_x, 0); /* Das ding wird ja 50 - 60 mal die sekunde aufgerufen, deshalb den context wieder am ende zurücksetzen */
 
         // Draw() wird immer wieder aufgerufen
         let self = this;
@@ -63,7 +67,7 @@ class World {
 
         this.ctx.drawImage(mo.img, mo.x, mo.y, mo.width, mo.height)
         if (mo.otherDirection) {
-            this.flipImageBack(mo);
+            this.flipImageBack(mo); /* Wir wollen ja die nächsten Bilder, wieder wie vorher eingesetzt werden, deshalb wird hier der context zurückgesetzt */
         }
     }
 
