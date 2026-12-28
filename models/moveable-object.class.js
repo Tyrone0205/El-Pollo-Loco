@@ -9,13 +9,19 @@ class MoveableObject {
     otherDirection = false;
     currentImage = 0;
     speedY = 0;
-    acceleration = 1;
+    acceleration = 2.5;
 
     applyGravity() {
         setInterval(() => {
-            this.y -= this.speedY;
-            this.speedY -= this.acceleration;
+            if (this.isAboveGround()) {
+                this.y -= this.speedY;
+                this.speedY -= this.acceleration;
+            }
         }, 1000 / 25)
+    }
+
+    isAboveGround() {
+        return this.y < 145;
     }
 
     loadImage(path) {
