@@ -25,7 +25,7 @@ class World {
             this.level.enemies.forEach((enemy) => {
                 if(this.character.isColliding(enemy)) {
                     console.log('Collision with Character, Enery =', this.character.energy);
-                    this.character.energy -= 2;
+                    this.character.hit();
                 }
             });
         }, 200); 
@@ -58,6 +58,7 @@ class World {
             this.addToMap(obj);
         })
     }
+    
     addToMap(mo) {
         if (mo.otherDirection) {
             this.flipImage(mo);
