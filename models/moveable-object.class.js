@@ -1,4 +1,4 @@
-class MoveableObject {
+class MoveableObject extends Drawab {
     x = 120;
     y = 280;
     img;
