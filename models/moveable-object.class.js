@@ -1,13 +1,7 @@
-class MoveableObject extends Drawab {
-    x = 120;
-    y = 280;
-    img;
-    height = 150;
-    width = 100;
-    imageCache = {};
+class MoveableObject extends DrawableObject {
+    
     speed = 0.15;
     otherDirection = false;
-    currentImage = 0;
     speedY = 0;
     acceleration = 2.5;
     energy = 100;
@@ -26,19 +20,6 @@ class MoveableObject extends Drawab {
         return this.y < 155;
     }
 
-    loadImage(path) {
-        this.img = new Image(); //this.image = document.getElementById('image'); <img id="image" statt es im html anzulegen haben wir es mit new Image mithilfe von js gemacht>
-        this.img.src = path;
-    }
-
-    loadImages(arr) {
-        arr.forEach((path) => {
-            let img = new Image();
-            img.src = path;
-            this.imageCache[path] = img;
-        });
-    }
-
     playAnimation(images) {
         // Walk-Animation
         let i = this.currentImage % images.length; // let i = = 7 % 6, => 1, Rest 1
@@ -48,9 +29,7 @@ class MoveableObject extends Drawab {
         this.currentImage++;
     }
 
-    drawImg(ctx) {
-        ctx.drawImage(this.img, this.x, this.y, this.width, this.height);
-    }
+    
 
     drawFrame(ctx) {
 
