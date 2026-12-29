@@ -39,17 +39,19 @@ class Character extends MoveableObject {
 
         setInterval(() => {
 
-            if (this.world.keyboard.RIGHT  && this.x < this.world.level.level_end_x) {
+            if (this.world.keyboard.RIGHT && this.x < this.world.level.level_end_x) {
                 this.moveRight();
+                this.otherDirection = false;
                 // this.walking_sound.play();
             }
 
             if (this.world.keyboard.LEFT & this.x > 0) {
                 this.moveLeft();
+                this.otherDirection = true;
                 // this.walking_sound.play();
             }
 
-            if(this.world.keyboard.SPACE && !this.isAboveGround()) {
+            if (this.world.keyboard.SPACE && !this.isAboveGround()) {
                 this.jump();
             }
 
@@ -59,16 +61,16 @@ class Character extends MoveableObject {
 
         setInterval(() => {
 
-            if(this.isAboveGround()) {
+            if (this.isAboveGround()) {
                 // Fall-Animation
                 this.playAnimation(this.IMAGES_JUMPING);
             }
             else {
                 if (this.world.keyboard.RIGHT || this.world.keyboard.LEFT) {
-                // Walk-Animation
-                this.playAnimation(this.IMAGES_WALKING)
+                    // Walk-Animation
+                    this.playAnimation(this.IMAGES_WALKING)
+                }
             }
-            } 
 
         }, 50);
     }
