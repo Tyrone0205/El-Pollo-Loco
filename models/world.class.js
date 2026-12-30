@@ -6,6 +6,7 @@ class World {
     ctx;
     keyboard;
     camera_x = 0;
+    statusBar = new StatusBar();
 
     constructor(canvas, keyboard) {
         this.ctx = canvas.getContext('2d');
@@ -37,6 +38,8 @@ class World {
         this.ctx.translate(this.camera_x, 0); /* Der Context verschiebt sich hierdurch nach links */
 
         this.addObjectsToMap(this.level.backgroundObjects);
+
+        this.addToMap(this.statusBar);
 
         this.addToMap(this.character);
 
