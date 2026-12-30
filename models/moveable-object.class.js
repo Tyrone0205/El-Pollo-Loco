@@ -17,7 +17,12 @@ class MoveableObject extends DrawableObject {
     }
 
     isAboveGround() {
-        return this.y < 155;
+        if (this instanceof ThrowableObject) {
+            return true;
+        } else {
+            return this.y < 155;
+        }
+        
     }
 
     playAnimation(images) {
@@ -27,23 +32,7 @@ class MoveableObject extends DrawableObject {
         let path = images[i];
         this.img = this.imageCache[path];
         this.currentImage++;
-    }
-
-    
-
-    drawFrame(ctx) {
-
-        if (this instanceof Character || this instanceof Chicken) {
-            // Drawing Canvas around the Elements inside of the Canvas
-            ctx.beginPath();
-            ctx.lineWidth = '5';
-            ctx.strokeStyle = 'blue';
-            ctx.rect(this.x, this.y, this.width, this.height);
-            ctx.stroke();
-        }
-
-    }
-
+    }  
 
     // Character isColliding(Chicken)
     isColliding(mo) {
