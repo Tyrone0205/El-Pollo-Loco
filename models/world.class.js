@@ -39,8 +39,12 @@ class World {
 
         this.addObjectsToMap(this.level.backgroundObjects);
 
-        this.addToMap(this.statusBar);
 
+        this.ctx.translate(-this.camera_x, 0); // Back
+        // Space for fixed Objects
+        this.addToMap(this.statusBar);
+        this.ctx.translate(this.camera_x, 0); // Forwards
+        
         this.addToMap(this.character);
 
         this.addObjectsToMap(this.level.enemies);
