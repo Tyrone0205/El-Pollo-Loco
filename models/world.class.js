@@ -27,6 +27,7 @@ class World {
                 if(this.character.isColliding(enemy)) {
                     console.log('Collision with Character, Enery =', this.character.energy);
                     this.character.hit();
+                    this.statusBar.setPercentage(this.character.energy);
                 }
             });
         }, 200); 
