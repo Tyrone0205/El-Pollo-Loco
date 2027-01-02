@@ -6,3 +6,8 @@ function startGameInterval(callback, delay) {
     return intervalId;
 }
 
+function stopGameInterval(intervalId) {
+    clearInterval(intervalId);
+    intervalIds.delete(intervalId);
+}
+
