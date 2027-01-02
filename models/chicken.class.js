@@ -20,11 +20,11 @@ class Chicken extends MoveableObject {
     }
 
     animate() {
-        setInterval(() => {
+        startGameInterval(() => {
             this.moveLeft();
         }, 1000 / 60);
         
-        setInterval(() => {
+        startGameInterval(() => {
             // Walking-Animation
             this.playAnimation(this.IMAGES_WALKING);
         }, 200);
