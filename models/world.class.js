@@ -110,4 +110,9 @@ class World {
         mo.x = mo.x * - 1; /* X-Koordinate fängt nun von rechts an */
         this.ctx.restore();
     }
+
+    stopRendering() {
+        cancelAnimationFrame(this.animationFrameId);
+        this.animationFrameId = null;
+    }
 }
