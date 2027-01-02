@@ -11,6 +11,7 @@ function init() {
 
 }
 
+// Function to stop all Intervalls & Rendering
 function stopGame() {
     stopGameIntervals();
     world?.stopRendering();
