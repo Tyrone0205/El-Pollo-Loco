@@ -23,7 +23,7 @@ class World {
     }
 
     run() {
-        setInterval(() => {
+        startGameInterval(() => {
             this.checkCollisions();
             this.checkThrowObjects();
         }, 200);
