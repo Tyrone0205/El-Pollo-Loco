@@ -11,6 +11,11 @@ function init() {
 
 }
 
+function stopGame() {
+    stopGameIntervals();
+    world?.stopRendering();
+}
+
 window.addEventListener("keydown", (e) => {
 
     if(e.keyCode == 39) {
