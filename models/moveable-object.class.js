@@ -36,11 +36,11 @@ class MoveableObject extends DrawableObject {
 
     // Character isColliding(Chicken)
     isColliding(mo) {
-        return this.x + this.width > mo.x &&
-            this.y + this.height > mo.y &&
-            this.x < mo.x &&
-            this.y < mo.y + mo.height;
-    }
+    return this.x + this.width > mo.x &&
+        this.y + this.height > mo.y &&
+        this.x < mo.x + mo.width &&
+        this.y < mo.y + mo.height;
+}
 
     hit() {
         this.energy -= 5;
