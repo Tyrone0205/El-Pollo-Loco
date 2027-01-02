@@ -1,0 +1,8 @@
+const intervalIds = new Set();
+
+function startGameInterval(callback, delay) {
+    const intervalId = setInterval(callback, delay);
+    intervalIds.add(intervalId);
+    return intervalId;
+}
+
