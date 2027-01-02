@@ -11,3 +11,8 @@ function stopGameInterval(intervalId) {
     intervalIds.delete(intervalId);
 }
 
+function stopGameIntervals() {
+    intervalIds.forEach(id => clearInterval(id));
+    intervalIds.clear();
+}
+
