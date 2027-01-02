@@ -1,3 +1,4 @@
+// Central game lifecycle cleanup
 const intervalIds = new Set();
 
 function startGameInterval(callback, delay) {
