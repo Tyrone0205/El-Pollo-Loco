@@ -23,7 +23,7 @@ class Endboss extends MoveableObject {
 
     animate() {
 
-        setInterval(() => {
+        startGameInterval(() => {
             // Walking-Animation
             this.playAnimation(this.IMAGES_WALKING);
         }, 200);
