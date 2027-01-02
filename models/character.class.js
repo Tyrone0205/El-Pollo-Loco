@@ -55,7 +55,7 @@ class Character extends MoveableObject {
 
     animate() {
 
-        setInterval(() => {
+        startGameInterval(() => {
 
             if (this.world.keyboard.RIGHT && this.x < this.world.level.level_end_x) {
                 this.moveRight();
@@ -77,7 +77,7 @@ class Character extends MoveableObject {
 
         }, 1000 / 60)
 
-        setInterval(() => {
+        startGameInterval(() => {
 
             if (this.isDead()) {
                 this.playAnimation(this.IMAGES_DEAD);
